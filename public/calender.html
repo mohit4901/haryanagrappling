@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haryana Grappling Federation - Official Website</title>
+    <meta name="description" content="Official website of the Haryana Grappling Federation. Find the latest news, events, and results for grappling sports in Haryana.">
+    <meta name="keywords" content="Haryana, Grappling, Federation, grappling sports, wrestling, BJJ, MMA, grappling events, state championship">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+      main{
+        margin-top:5rem;
+        margin-bottom:5rem;
+      }
+   header{
+            text-align: center;
+            margin-bottom: 2rem;
+
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #1a202c; /* Very dark text */
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #718096; /* Gray text */
+        }
+
+        .action-bar {
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-bar button {
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        #admin-login-btn {
+            background-color: #f59e0b;
+        }
+        
+        #admin-login-btn:hover {
+            background-color: #d97706;
+            transform: scale(1.05);
+        }
+        
+        #open-add-modal-btn {
+            background-color: #10b981;
+            display: none;
+        }
+        
+        #open-add-modal-btn:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+
+        .events-list-section {
+            background-color: #e2e8f0; /* Light gray section background */
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .events-list-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+        
+        .events-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .event-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7fafc; /* Even lighter item background */
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .event-item:hover {
+            background-color: #cbd5e0;
+        }
+        
+        .event-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .event-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .event-date {
+            font-size: 0.875rem;
+            color: #4a5568;
+            margin-top: 0.25rem;
+        }
+        
+        .remove-btn {
+            background-color: #ef4444;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+
+        .remove-btn:hover {
+            background-color: #dc2626;
+            transform: scale(1.1);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 244, 248, 0.8); /* Light overlay with opacity */
+            backdrop-filter: blur(4px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 24rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .modal-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+        }
+
+        .modal-form input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e0; /* Add a light border to inputs */
+            background-color: #f7fafc;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-form button {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #add-event-btn {
+            background-color: #10b981;
+            color: #fff;
+        }
+        
+        #add-event-btn:hover {
+            background-color: #059669;
+        }
+
+        .login-btn {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .login-btn:hover {
+            background-color: #1e40af;
+        }
+
+        #close-add-modal-btn, #close-login-modal-btn {
+            background-color: #ef4444;
+            color: #fff;
+            margin-top: 0.5rem;
+        }
+        
+        #close-add-modal-btn:hover, #close-login-modal-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .message-box {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            display: none;
+            text-align: center;
+        }
+
+        .message-box.error {
+            background-color: #ef4444;
+            color: #fff;
+        }
+    </style>
+    </head>
+    <body>
+    <!-- Header Image -->
+    <div class="heading-photo">
+        <img src="/images/Heading3.jpg" alt="Haryana Grappling Federation Header">
+    </div>
+
+    <!-- Responsive Navigation -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <nav>
+                <ul class="navbar-nav">
+                    <li class="nav-item group">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">About GAH <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Governing.html" class="dropdown-item">Governing Body</a>
+                            <a href="#" class="dropdown-item">Annual Report</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">Information <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="latest-news.html" class="dropdown-item">Latest News</a>
+                            <a href="links.html" class="dropdown-item">Important Links</a>
+                            <a href="https://grapplingindia.com/wp-content/uploads/2025/05/Grappling_Rules_2025_with_nodifications83.pdf" class="dropdown-item">International Grappling Rules</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">News <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="updates.html" class="dropdown-item">Latest Updates</a>
+                            <a href="press.html" class="dropdown-item">Press Releases</a>
+                            <a href="latest-news.html" class="dropdown-item">Archived News</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://grapplingindia.com/" class="nav-link">GFI</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="/public/calender.html" class="nav-link">Event Calendar</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">Commission <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="medical.html" class="dropdown-item">Medical Commission</a>
+                            <a href="refree.html" class="dropdown-item">Referee Commission</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://makemyevents.org/" class="nav-link">Registration</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://makemyevents.org/login" class="nav-link">Results</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="download.html" class="nav-link">Download</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="carousel">
+        <div class="carousel-track">
+          <img src="/images/main1.jpeg" alt="Image 1">
+          <img src="/images/main2.jpeg" alt="Image 2">
+          <img src="/images/main3.jpeg" alt="Image 3">
+          <img src="/images/main4.jpeg" alt="Image 4">
+          <img src="/images/main1.jpeg" alt="Image 1">
+        </div>
+      </div>
+
+<main>
+<div class="container">
+    <header>
+        <h1>Grappling Annual Events</h1>
+        <p>A simple list of recurring tournaments and events.</p>
+    </header>
+    
+    <div class="action-bar">
+        <button id="admin-login-btn">Admin Login</button>
+        <button id="open-add-modal-btn">Add New Event</button>
+    </div>
+    
+    <div class="events-list-section">
+        <h2>Upcoming Events</h2>
+        <ul id="events-list" class="events-list">
+            <!-- Events will be dynamically added here -->
+        </ul>
+    </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="admin-login-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>Admin Login</h3>
+        <form id="admin-login-form" class="modal-form">
+            <label for="admin-passcode">Passcode</label>
+            <input type="password" id="admin-passcode" required>
+            
+            <button type="submit" class="login-btn">Login</button>
+            <button type="button" id="close-login-modal-btn">Cancel</button>
+            <div id="login-message-box" class="message-box"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Event Modal -->
+<div id="add-event-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>Add New Event</h3>
+        <form id="event-form" class="modal-form">
+            <label for="event-title">Event Title</label>
+            <input type="text" id="event-title" required>
+
+            <label for="event-date">Date (e.g., 03-25 for March 25th)</label>
+            <input type="text" id="event-date" placeholder="MM-DD" pattern="\d{2}-\d{2}" required>
+            
+            <button type="submit" id="add-event-btn">Add Event</button>
+            <button type="button" id="close-add-modal-btn">Cancel</button>
+        </form>
+    </div>
+</div>
+</main>
+
+<footer class="site-footer animate-on-scroll fade-in-up">
+    <div class="container footer-content">
+        <div class="footer-col">
+<img src="../public/logo.jpeg">
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul>
+                <li><a href="#products">Numbers</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-heading">Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123, Elite Plaza, Panipat</p>
+            <p><i class="fas fa-envelope"></i> info@grapplingharyana.com</p>
+            <p><i class="fas fa-phone"></i> +91 YOUR_WHATSAPP_NUMBER_HERE</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Grappling Association of Haryana. All rights reserved.</p>
+    </div>
+</footer>
+<script src="../public/script.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const eventsList = document.getElementById('events-list');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const openAddModalBtn = document.getElementById('open-add-modal-btn');
+        const adminLoginModal = document.getElementById('admin-login-modal');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminPasscodeInput = document.getElementById('admin-passcode');
+        const closeLoginModalBtn = document.getElementById('close-login-modal-btn');
+        const loginMessageBox = document.getElementById('login-message-box');
+        const addEventModal = document.getElementById('add-event-modal');
+        const eventForm = document.getElementById('event-form');
+        const closeAddModalBtn = document.getElementById('close-add-modal-btn');
+        const eventTitleInput = document.getElementById('event-title');
+        const eventDateInput = document.getElementById('event-date');
+
+        // Array to store events
+        let events = [];
+        const ADMIN_PASSCODE = 'admingrappling';
+
+        /**
+         * Displays a message in the specified message box.
+         * @param {HTMLElement} box The message box element.
+         * @param {string} message The message to display.
+         * @param {string} type The type of message ('error').
+         */
+        function showMessage(box, message, type) {
+            box.textContent = message;
+            box.className = `message-box ${type}`;
+            box.style.display = 'block';
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 3000);
+        }
+
+        /**
+         * Renders the list of events.
+         */
+        function renderEvents() {
+            eventsList.innerHTML = '';
+            
+            events.sort((a, b) => {
+                const [aMonth, aDay] = a.date.split('-').map(Number);
+                const [bMonth, bDay] = b.date.split('-').map(Number);
+                if (aMonth !== bMonth) {
+                    return aMonth - bMonth;
+                }
+                return aDay - bDay;
+            });
+
+            if (events.length === 0) {
+                eventsList.innerHTML = '<li class="event-item">No annual events added yet.</li>';
+            } else {
+                events.forEach((event, index) => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'event-item';
+                    
+                    const detailsDiv = document.createElement('div');
+                    detailsDiv.className = 'event-details';
+                    
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'event-title';
+                    titleSpan.textContent = event.title;
+                    
+                    const dateSpan = document.createElement('span');
+                    dateSpan.className = 'event-date';
+                    dateSpan.textContent = `Date: ${event.date}`;
+                    
+                    detailsDiv.appendChild(titleSpan);
+                    detailsDiv.appendChild(dateSpan);
+                    
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-btn';
+                    removeBtn.textContent = 'Remove';
+                    
+                    // Show remove button only if admin is logged in
+                    if (adminLoginBtn.style.display === 'none') {
+                        removeBtn.style.display = 'block';
+                    }
+
+                    removeBtn.addEventListener('click', () => {
+                        events.splice(index, 1);
+                        renderEvents();
+                    });
+
+                    listItem.appendChild(detailsDiv);
+                    listItem.appendChild(removeBtn);
+                    eventsList.appendChild(listItem);
+                });
+            }
+        }
+        
+        // Handle opening the admin login modal
+        adminLoginBtn.addEventListener('click', () => {
+            adminLoginModal.style.display = 'flex';
+        });
+
+        // Handle admin login form submission
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (adminPasscodeInput.value === ADMIN_PASSCODE) {
+                adminLoginModal.style.display = 'none';
+                adminLoginBtn.style.display = 'none';
+                openAddModalBtn.style.display = 'block';
+                
+                // Show remove buttons on existing events
+                const removeButtons = document.querySelectorAll('.remove-btn');
+                removeButtons.forEach(btn => btn.style.display = 'block');
+
+                adminLoginForm.reset();
+            } else {
+                showMessage(loginMessageBox, 'Incorrect passcode.', 'error');
+            }
+        });
+
+        // Handle closing the login modal
+        closeLoginModalBtn.addEventListener('click', () => {
+            adminLoginModal.style.display = 'none';
+            adminLoginForm.reset();
+        });
+
+        // Handle opening the add event modal
+        openAddModalBtn.addEventListener('click', () => {
+            addEventModal.style.display = 'flex';
+        });
+
+        // Handle closing the add event modal
+        closeAddModalBtn.addEventListener('click', () => {
+            addEventModal.style.display = 'none';
+            eventForm.reset();
+        });
+
+        // Handle form submission to add a new event
+        eventForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newEvent = {
+                title: eventTitleInput.value,
+                date: eventDateInput.value
+            };
+            
+            events.push(newEvent);
+            addEventModal.style.display = 'none';
+            eventForm.reset();
+            renderEvents();
+        });
+        
+        // Initial render
+        renderEvents();
+    });
+</script>
+</body>
+</html>

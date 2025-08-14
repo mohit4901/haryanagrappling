@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haryana Grappling Federation - Official Website</title>
+    <meta name="description" content="Official website of the Haryana Grappling Federation. Find the latest news, events, and results for grappling sports in Haryana.">
+    <meta name="keywords" content="Haryana, Grappling, Federation, grappling sports, wrestling, BJJ, MMA, grappling events, state championship">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header Image -->
+    <div class="heading-photo">
+        <img src="/images/Heading3.jpg" alt="Haryana Grappling Federation Header">
+    </div>
+
+    <!-- Responsive Navigation -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <nav>
+                <ul class="navbar-nav">
+                    <li class="nav-item group">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">About GAH <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Governing.html" class="dropdown-item">Governing Body</a>
+                            <a href="#" class="dropdown-item">Annual Report</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">Information <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="latest-news.html" class="dropdown-item">Latest News</a>
+                            <a href="links.html" class="dropdown-item">Important Links</a>
+                            <a href="https://grapplingindia.com/wp-content/uploads/2025/05/Grappling_Rules_2025_with_nodifications83.pdf" class="dropdown-item">International Grappling Rules</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">News <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="updates.html" class="dropdown-item">Latest Updates</a>
+                            <a href="press.html" class="dropdown-item">Press Releases</a>
+                            <a href="latest-news.html" class="dropdown-item">Archived News</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://grapplingindia.com/" class="nav-link">GFI</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="/public/calender.html" class="nav-link">Event Calendar</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="#" class="nav-link">Commission <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="medical.html" class="dropdown-item">Medical Commission</a>
+                            <a href="refree.html" class="dropdown-item">Referee Commission</a>
+                        </div>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://makemyevents.org/" class="nav-link">Registration</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="https://makemyevents.org/login" class="nav-link">Results</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="download.html" class="nav-link">Download</a>
+                    </li>
+                    <li class="nav-item group">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="carousel">
+        <div class="carousel-track">
+          <img src="/images/main1.jpeg" alt="Image 1">
+          <img src="/images/main2.jpeg" alt="Image 2">
+          <img src="/images/main3.jpeg" alt="Image 3">
+          <img src="/images/main4.jpeg" alt="Image 4">
+          <img src="/images/main1.jpeg" alt="Image 1">
+        </div>
+      </div>
+
+
+    <!-- Image Carousel Section -->
+    <section id="imageCarousel" class="image-carousel">
+        <div class="carousel-track">
+            <img src="../public/main1.jpeg" class="carousel-image">
+            <img src="../public/main2.jpeg" class="carousel-image">
+            <img src="../public/main3.jpeg" class="carousel-image">
+            <img src="../public/main4.jpeg" class="carousel-image">
+            <img src="../public/main1.jpeg" class="carousel-image"> <!-- Duplicate for infinite loop -->
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="content-section">
+            <h2 class="section-title">Event Registration</h2>
+            <div class="registration-form-container">
+                <form id="eventRegistrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event">Select Event</label>
+                        <select id="event" name="event" required>
+                            <option value="">-- Please select an event --</option>
+                            <!-- Options will be dynamically loaded from the server -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes/Comments</label>
+                        <textarea id="notes" name="notes" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+            <div id="messageBox" class="message-box hidden"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer animate-on-scroll fade-in-up">
+        <div class="container footer-content">
+            <div class="footer-col">
+<img src="../public/logo.jpeg">
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul>
+                    <li><a href="#products">Numbers</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123, Elite Plaza, Panipat</p>
+                <p><i class="fas fa-envelope"></i> info@grapplingharyana.com</p>
+                <p><i class="fas fa-phone"></i> +91 YOUR_WHATSAPP_NUMBER_HERE</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Grappling Association of Haryana. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="../public/script.js"></script>
+
+</body>
+</html>
