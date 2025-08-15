@@ -151,25 +151,102 @@ body {
 }
 
 
-.carousel {
-    width: 100%;
-    max-width: 100%;
-    aspect-ratio: 16 / 9;
+/* Image Carousel - Updated with Increased Heights */
+.image-carousel {
     overflow: hidden;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    position: relative;
-  }
-  .carousel-track {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
-  }
-  .carousel img {
     width: 100%;
-    flex-shrink: 0;
-    object-fit: cover;
-  }
+    height: 600px; 
+    position: relative;
+}
 
+.carousel-track {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-image {
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    width: 100%;
+}
+
+/* Responsive heights for carousel - All increased */
+@media (max-width: 480px) {
+    .image-carousel {
+        height: 350px; /* Increased from 250px */
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .image-carousel {
+        height: 300px; /* Increased from 350px */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .image-carousel {
+        height: 750px; /* Increased from 400px */
+    }
+}
+
+@media (min-width: 1025px) {
+    .image-carousel {
+        height: 700px; /* Increased from 500px */
+    }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+    .image-carousel {
+        height: 800px; /* Even taller for very large screens */
+    }
+}
+
+/* Ensure carousel images maintain aspect ratio on all devices */
+.carousel-image {
+    min-height: 100%;
+    object-position: center center;
+}
+
+/* Add some visual enhancement */
+.image-carousel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Optional: Add navigation indicators */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background-color: rgba(255, 255, 255, 0.9);
+}
 
 /* Main Content Area */
 .main-content {
@@ -713,7 +790,7 @@ body {
     display: inline-block;
     white-space: nowrap;
     /* The animation now starts from the right edge and moves to the left */
-    animation: marquee 5s linear infinite;
+    animation: marquee 20s linear infinite;
     font-size: 1rem;
     padding:1rem;
     color: #ffffff;

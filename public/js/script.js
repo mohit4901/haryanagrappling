@@ -1,23 +1,95 @@
 document.addEventListener('DOMContentLoaded', () => {
+    console.log("🚀 DOM Content Loaded - Script starting...");
+
     // Initialize variables
     const newsForm = document.getElementById('newsForm');
     const newsArticlesContainer = document.getElementById('newsArticles');
     const messageBox = document.getElementById('messageBox');
-    const track = document.querySelector('.carousel-track');
-    const slides = document.querySelectorAll('.carousel img');
-  
-  
-    function moveCarousel() {
-        const slideWidth = document.querySelector('.carousel').offsetWidth; // get width dynamically
-        index++;
-        if (index >= slides.length) {
-          index = 0;
+
+    // Image Carousel Functionality with detailed debugging
+    console.log("🎠 Starting carousel initialization...");
+    
+    const carouselTrack = document.querySelector('.carousel-track');
+    const carouselImages = document.querySelectorAll('.carousel-image');
+    
+    console.log("🔍 Carousel elements found:");
+    console.log("   - Track element:", carouselTrack);
+    console.log("   - Images found:", carouselImages.length);
+    console.log("   - Images:", carouselImages);
+    
+    if (carouselTrack && carouselImages.length > 0) {
+        console.log("✅ Carousel elements found, proceeding with initialization...");
+        
+        const imageCount = carouselImages.length;
+        let currentImageIndex = 0;
+        const scrollInterval = 4000; // 4 seconds
+        
+        console.log(`📊 Carousel config: ${imageCount} images, ${scrollInterval}ms interval`);
+        
+        // Set the initial width of the track based on the number of images
+        carouselTrack.style.width = `${imageCount * 100}%`;
+        console.log(`🎯 Set track width to: ${imageCount * 100}%`);
+        
+        // Set each image width
+        carouselImages.forEach((img, index) => {
+            img.style.width = `${100 / imageCount}%`;
+            img.style.flexShrink = '0';
+            console.log(`🖼️ Image ${index + 1}: Set width to ${100 / imageCount}%`);
+            
+            // Check if image src exists and is loading
+            if (img.src) {
+                console.log(`   - Image ${index + 1} src: ${img.src}`);
+            } else {
+                console.warn(`⚠️ Image ${index + 1} has no src attribute`);
+            }
+        });
+
+        // Function to scroll the carousel
+        function scrollCarousel() {
+            console.log(`🔄 Scrolling from image ${currentImageIndex + 1} to next...`);
+            
+            currentImageIndex = (currentImageIndex + 1) % imageCount;
+            const translateValue = -(currentImageIndex * (100 / imageCount));
+            
+            console.log(`   - New index: ${currentImageIndex + 1}/${imageCount}`);
+            console.log(`   - Transform value: translateX(${translateValue}%)`);
+            
+            carouselTrack.style.transform = `translateX(${translateValue}%)`;
         }
-        track.style.transform = `translateX(-${index * slideWidth}px)`;
-      }
-      
-      setInterval(moveCarousel, 3000);
-      
+
+        // Start the slideshow
+        console.log("⏰ Starting carousel interval...");
+        const intervalId = setInterval(scrollCarousel, scrollInterval);
+        
+        // Test the first scroll after 2 seconds to see if it works
+        setTimeout(() => {
+            console.log("🧪 Testing first scroll...");
+            scrollCarousel();
+        }, 2000);
+        
+        console.log("✅ Carousel initialized successfully!");
+        
+    } else {
+        console.error("❌ Carousel initialization failed:");
+        if (!carouselTrack) {
+            console.error("   - .carousel-track element not found");
+        }
+        if (carouselImages.length === 0) {
+            console.error("   - No .carousel-image elements found");
+        }
+        
+        // Let's check what elements do exist
+        console.log("🔍 Debugging - checking what carousel elements exist:");
+        const allCarouselElements = document.querySelectorAll('[class*="carousel"]');
+        console.log("   - Elements with 'carousel' in class:", allCarouselElements);
+        
+        const imageCarouselSection = document.querySelector('.image-carousel');
+        console.log("   - .image-carousel section:", imageCarouselSection);
+        
+        if (imageCarouselSection) {
+            console.log("   - Content of .image-carousel:", imageCarouselSection.innerHTML);
+        }
+    }
 
     // Mobile menu toggle functionality
     const menuToggle = document.getElementById('mobile-menu-icon');
@@ -163,4 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.animate-on-scroll').forEach(el => {
         observer.observe(el);
     });
+
+    console.log("🏁 Script initialization complete!");
 });

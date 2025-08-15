@@ -3,7 +3,7 @@ const path = require('path');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -40,8 +40,28 @@ const eventRegistrationSchema = new mongoose.Schema({
 const NewsArticle = mongoose.model('NewsArticle', newsArticleSchema);
 const EventRegistration = mongoose.model('EventRegistration', eventRegistrationSchema);
 
-// Serve static files from public directory
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static files from public directory (go up one level from api folder)
+const publicPath = path.join(__dirname, '..', 'public');
+console.log('📁 Serving static files from:', publicPath);
+app.use(express.static(publicPath));
+
+// Serve CSS files with correct MIME type
+app.use('/css', express.static(path.join(publicPath, 'css'), {
+    setHeaders: (res, path) => {
+        if (path.endsWith('.css')) {
+            res.setHeader('Content-Type', 'text/css');
+        }
+    }
+}));
+
+// Serve JS files with correct MIME type
+app.use('/js', express.static(path.join(publicPath, 'js'), {
+    setHeaders: (res, path) => {
+        if (path.endsWith('.js')) {
+            res.setHeader('Content-Type', 'application/javascript');
+        }
+    }
+}));
 
 // Simple API Routes
 app.get('/api/health', (req, res) => {
@@ -119,6 +139,18 @@ app.post('/api/register-event', async (req, res) => {
     }
 });
 
+// Root route to serve index.html
+app.get('/', (req, res) => {
+    const indexPath = path.join(publicPath, 'index.html');
+    console.log('📄 Attempting to serve index.html from:', indexPath);
+    res.sendFile(indexPath, (err) => {
+        if (err) {
+            console.error('❌ Error serving index.html:', err);
+            res.status(500).send('Error loading the page');
+        }
+    });
+});
+
 // Handle 404 for API routes
 app.use('/api', (req, res) => {
     res.status(404).json({ message: 'API endpoint not found' });
@@ -133,6 +165,6 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
-    console.log(`📁 Static files served from: ${path.join(__dirname, 'public')}`);
+    console.log(`📁 Static files served from: ${publicPath}`);
     console.log(`📊 API endpoints available at: http://localhost:${PORT}/api/`);
 });
